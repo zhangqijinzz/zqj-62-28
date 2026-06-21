@@ -1,8 +1,7 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Lock, Unlock, MapPin } from 'lucide-react'
 import PageWrapper from '@/components/PageWrapper'
-import Tape from '@/components/Tape'
+import StickerCard from '@/components/StickerCard'
 import { useAppStore } from '@/store/useAppStore'
 
 const storyImages: Record<string, string> = {
@@ -37,24 +36,20 @@ export default function StoriesPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {cityStories.map((story, index) => (
-          <motion.div
+          <StickerCard
             key={story.id}
-            className={`relative sticker-border overflow-hidden ${
-              story.unlocked ? 'bg-white' : 'bg-ink-black/5'
-            }`}
-            style={{ transform: `rotate(${(index % 3 - 1) * 1.5}deg)` }}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            whileHover={{ rotate: 0, y: -4, boxShadow: '8px 8px 0 #1A1A1A' }}
+            className="overflow-hidden"
+            bgColor={story.unlocked ? 'bg-white' : 'bg-ink-black/5'}
+            index={index}
+            rotateRange={1.5}
+            delay={index * 0.1}
+            tapes={[{
+              color: story.unlocked ? 'orange' : 'yellow',
+              rotate: -4,
+              width: 60,
+              className: 'top-0 left-6',
+            }]}
           >
-            <Tape
-              color={story.unlocked ? 'orange' : 'yellow'}
-              rotate={-4}
-              width={60}
-              className="top-0 left-6"
-            />
-
             <div className="relative aspect-video overflow-hidden">
               {story.unlocked ? (
                 <img
@@ -97,7 +92,7 @@ export default function StoriesPage() {
                 </>
               )}
             </div>
-          </motion.div>
+          </StickerCard>
         ))}
       </div>
     </PageWrapper>

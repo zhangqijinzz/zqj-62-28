@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Trash2 } from 'lucide-react'
 import PageWrapper from '@/components/PageWrapper'
-import Tape from '@/components/Tape'
+import StickerCard from '@/components/StickerCard'
 import { useAppStore } from '@/store/useAppStore'
 import type { StreetCategory } from '@/types'
 
@@ -36,10 +36,12 @@ export default function ArchivePage() {
       </div>
 
       {archives.length === 0 ? (
-        <motion.div
-          className="text-center py-20 bg-white sticker-border"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+        <StickerCard
+          className="text-center py-20"
+          animationType="scale"
+          hoverEffect={false}
+          tapes={[]}
+          motionProps={{ transition: { type: 'spring' } }}
         >
           <div className="text-6xl mb-4">📭</div>
           <h3 className="handwritten text-2xl text-ink-black mb-2">档案夹是空的</h3>
@@ -50,21 +52,19 @@ export default function ArchivePage() {
           >
             📸 去扫描
           </Link>
-        </motion.div>
+        </StickerCard>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {archives.map((archive, index) => (
-            <motion.div
+            <StickerCard
               key={archive.id}
-              className="relative bg-white sticker-border overflow-hidden group"
-              style={{ transform: `rotate(${(index % 3 - 1) * 2}deg)` }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, type: 'spring' }}
-              whileHover={{ rotate: 0, y: -4, boxShadow: '8px 8px 0 #1A1A1A' }}
+              className="overflow-hidden group"
+              index={index}
+              rotateRange={2}
+              delay={index * 0.1}
+              tapes={[{ color: 'yellow', rotate: -4, width: 60, className: 'top-0 left-4' }]}
+              motionProps={{ transition: { delay: index * 0.1, type: 'spring' } }}
             >
-              <Tape color="yellow" rotate={-4} width={60} className="top-0 left-4" />
-
               <div className="relative aspect-square overflow-hidden">
                 <img
                   src={archive.imageUrl}
@@ -96,7 +96,7 @@ export default function ArchivePage() {
                   {new Date(archive.createdAt).toLocaleDateString('zh-CN')}
                 </p>
               </div>
-            </motion.div>
+            </StickerCard>
           ))}
         </div>
       )}

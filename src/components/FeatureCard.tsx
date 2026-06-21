@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import Tape from './Tape'
+import StickerCard from './StickerCard'
 import type { LucideIcon } from 'lucide-react'
 
 interface FeatureCardProps {
@@ -28,24 +28,22 @@ export default function FeatureCard({
   delay,
 }: FeatureCardProps) {
   return (
-    <motion.div
-      className={`relative ${bgColor} sticker-border p-6 cursor-pointer group`}
-      style={{ transform: `rotate(${rotate}deg)` }}
-      initial={{ opacity: 0, y: 50, rotate: rotate - 10 }}
-      animate={{ opacity: 1, y: 0, rotate }}
-      transition={{ delay, type: 'spring', stiffness: 100 }}
-      whileHover={{
-        rotate: 0,
-        y: -8,
-        boxShadow: '8px 8px 0 #1A1A1A',
-        transition: { type: 'spring', stiffness: 300 },
-      }}
+    <StickerCard
+      className="p-6 cursor-pointer group"
+      bgColor={bgColor}
+      rotateMode="fixed"
+      rotate={rotate}
+      animationType="springRotate"
+      delay={delay}
+      springStiffness={100}
+      hoverY={-8}
+      tapes={[
+        { color: 'yellow', rotate: -6, width: 70, className: 'top-0 left-4' },
+        { color: 'pink', rotate: 5, width: 60, className: 'top-0 right-6' },
+      ]}
     >
-      <Tape color="yellow" rotate={-6} width={70} className="top-0 left-4" />
-      <Tape color="pink" rotate={5} width={60} className="top-0 right-6" />
-
       <Link to={path} className="block h-full">
-        <div className="pt-4">
+        <div>
           <motion.div
             className={`inline-flex items-center justify-center w-16 h-16 ${color} border-3 border-ink-black mb-4`}
             style={{ boxShadow: '3px 3px 0 #1A1A1A' }}
@@ -69,6 +67,6 @@ export default function FeatureCard({
           </motion.div>
         </div>
       </Link>
-    </motion.div>
+    </StickerCard>
   )
 }

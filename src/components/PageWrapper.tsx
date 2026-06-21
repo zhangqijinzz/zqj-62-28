@@ -1,20 +1,10 @@
-import { motion } from 'framer-motion'
-import type { ReactNode } from 'react'
+import AnimatedPage from './AnimatedPage'
+import type { AnimatedPageProps } from './AnimatedPage'
 
-interface PageWrapperProps {
-  children: ReactNode
+interface PageWrapperProps extends Omit<AnimatedPageProps, 'children'> {
+  children: AnimatedPageProps['children']
 }
 
-export default function PageWrapper({ children }: PageWrapperProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.4, ease: 'easeOut' }}
-      className="max-w-6xl mx-auto px-4 py-8"
-    >
-      {children}
-    </motion.div>
-  )
+export default function PageWrapper({ children, ...props }: PageWrapperProps) {
+  return <AnimatedPage {...props}>{children}</AnimatedPage>
 }
